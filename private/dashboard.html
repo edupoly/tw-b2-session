@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form onsubmit="addTodo(event)">
+        <input type="text" name="ntd">
+        <button>Add Todo</button>
+    </form>
+    <script>
+        function addTodo(ev) {
+            ev.preventDefault();
+            //logic for sending the data
+            fetch("http://localhost:3000/addTodo", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ todo: ev.target.ntd.value })
+            }).then(res => { console.log(res); })
+        }
+        fetch("http://localhost:3000/getUserTodos")
+            .then((res) => res.json())
+            .then(data => console.log(data))
+    </script>
+</body>
+
+</html>
